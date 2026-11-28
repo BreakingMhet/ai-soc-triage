@@ -1,0 +1,15 @@
+<!--
+  Custom Wazuh rule 100200 (snapshot of the manager's etc/rules/local_rules.xml entry).
+  Install on the Wazuh manager inside a <group name="..."> block of local_rules.xml, then
+  restart the manager. Child of the Sysmon EID 1 base group (sysmon_event1).
+-->
+<rule id="100200" level="8">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\net1?\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\bnet1?(\.exe)?"?\s+(user|group|localgroup|accounts|view|session|share|use)\b</field>
+    <description>Lab custom: net discovery/account command ($(win.eventdata.commandLine))</description>
+    <mitre>
+      <id>T1087</id>
+      <id>T1069</id>
+    </mitre>
+  </rule>

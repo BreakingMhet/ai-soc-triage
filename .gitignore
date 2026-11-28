@@ -1,0 +1,17 @@
+# Operational data must never enter version control.
+# Keep the empty output folders (.gitkeep) but ignore their contents.
+stages/*/output/*
+!stages/*/output/.gitkeep
+stages/01-intake/input/*
+!stages/01-intake/input/.gitkeep
+
+# Agent action log (operational data).
+logs/*
+!logs/.gitkeep
+
+# Secrets never belong here.
+*.env
+*.key
+*.pem
+secrets*
+mapping_SECRET.json

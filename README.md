@@ -23,6 +23,13 @@ First managed rule: **100200** — `net` / `net1` discovery & account commands o
 
 ## 1. Architecture
 
+![Architecture and example flow](docs/architecture-flow.png)
+
+*Example flow of a real rule 100200 alert from the pilot (`net user` from `cmd.exe`): Sysmon
+event at 11:07:27Z → Wazuh alert → poller drops it into stage 01 → four ICM stages with four
+read-only catalog queries → ESCALATION proposal on Telegram at 11:12:30Z. Image generated with
+Higgsfield (GPT Image 2.6) from the real stage files; minor rendering artifacts possible.*
+
 ```
  Windows host (Sysmon + Wazuh agent)
         │  events
@@ -87,6 +94,8 @@ First managed rule: **100200** — `net` / `net1` discovery & account commands o
     ├── wazuh_poll.py             helper library used by the poller (load_env, search)
     ├── cron-prompt.md            the cron job's settings and prompt, verbatim
     └── wazuh/local_rules-100200.xml   the custom Wazuh rule
+docs/
+    └── architecture-flow.png     architecture + example flow (section 1)
 ```
 
 `stages/*/output/*`, `stages/01-intake/input/*` and `logs/*` hold operational data and are
